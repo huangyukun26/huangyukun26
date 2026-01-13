@@ -121,5 +121,5 @@ Feel free to contact me :yum:
 
 
 <br><br>
-<a href="mailto:huangyukun@bjfu.edu.cn"><img src="https://img.shields.io/badge/Email-huangyukun%40bjfu.edu.cn-green"></a>
+<a href="mailto:charliH26@hotmail.com"><img src="https://img.shields.io/badge/Email-CharliH26%40hotmail.com-green"></a>
 
