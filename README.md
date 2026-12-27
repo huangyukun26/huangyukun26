@@ -1,4 +1,4 @@
-<img src="./assets/orbit.gif" width="100%" alt="Hi there 👋 — a rotating ocean planet and its moon">
+<img src="./assets/orbit.gif" width="100%" alt="Hi there 👋 — a rotating ocean planet and its moon"><br><a href="https://huangyukun26.github.io/"><img src="./assets/light-trail.png" width="100%" alt="Personal Website"></a>
 
 <details>
 <summary>:trophy: Github Stats</summary>
