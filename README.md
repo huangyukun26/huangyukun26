@@ -1,4 +1,4 @@
-<img src="./assets/orbit.gif" width="100%" alt="A deep blue pixel planet rotating beneath the stars">
+<img src="./assets/orbit.gif" width="100%" alt="Hi there 👋 — a rotating ocean planet and its moon">
 
 ## My Recent Works
 
