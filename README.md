@@ -3,7 +3,7 @@
 <details>
 <summary>:trophy: GitHub Stats</summary>
 
-<img src="./assets/profile-stats.svg" width="100%" alt="GitHub activity over the past year, language usage in public repositories and contributions over the last 30 days">
+<img src="./assets/profile-stats.svg" width="100%" alt="GitHub activity over the past year, language usage by bytes in accessible non-fork repositories and contributions over the last 30 days">
 
 </details>
 

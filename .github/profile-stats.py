@@ -1,4 +1,4 @@
-"""Render a self-contained GitHub profile card from publicly visible data."""
+"""Render a self-contained GitHub profile card using only aggregate data."""
 from collections import Counter
 from html import escape
 import json
@@ -8,9 +8,8 @@ import subprocess
 query = """
 query {
   user(login:"huangyukun26") {
-    followers { totalCount }
-    repositories(first:100, privacy:PUBLIC, ownerAffiliations:OWNER, isFork:false) {
-      nodes { stargazerCount languages(first:30,orderBy:{field:SIZE,direction:DESC}) {
+    repositories(first:100, ownerAffiliations:OWNER, isFork:false) {
+      nodes { isPrivate languages(first:30,orderBy:{field:SIZE,direction:DESC}) {
         edges { size node { name } }
       } }
     }
@@ -33,7 +32,7 @@ def render(user):
             langs[item["node"]["name"]] += item["size"]
     assert langs
     svg = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 432" width="960" height="432">',
-           '<title>GitHub activity and public repository languages</title>',
+           '<title>GitHub activity and accessible repository languages</title>',
            '<rect width="960" height="432" rx="16" fill="#09142e"/>',
            '<path d="M486 26V219 M32 240H928" stroke="#273d60"/>']
     def label(x, y, value, size=17, color="#a9bddb", bold=400, anchor="start"):
@@ -49,7 +48,7 @@ def render(user):
         label(x,y,f"{num:,}",31,"#8cd9ff",700)
         label(x,y+24,name)
     label(520,44,"Top Languages",23,"#e2f1ff",700)
-    label(925,44,"Public · by bytes",15,anchor="end")
+    label(925,44,"Public + private" if any(r["isPrivate"] for r in repos) else "Public only",15,anchor="end")
     rows = langs.most_common(5)
     total = sum(langs.values())
     if len(langs)>5:
@@ -76,7 +75,7 @@ def render(user):
     return "".join(svg)+"</svg>\n"
 
 if __name__ == "__main__":
-    data=json.loads(subprocess.check_output(["gh","api","graphql","-f","query="+query]))
+    data=json.loads(subprocess.check_output(["gh","api","graphql","-f","query="+query], stderr=subprocess.DEVNULL))
     if data.get("errors"):
-        raise RuntimeError(data["errors"])
+        raise RuntimeError("Could not retrieve profile statistics")
     Path("assets/profile-stats.svg").write_text(render(data["data"]["user"]),encoding="utf-8")
