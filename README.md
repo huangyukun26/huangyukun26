@@ -1,4 +1,4 @@
-## Hi there 👋
+<img src="./assets/orbit.gif" width="100%" alt="A deep blue pixel planet rotating beneath the stars">
 
 ## My Recent Works
 
