@@ -1,24 +1,10 @@
 <img src="./assets/orbit.gif" width="100%" alt="Hi there 👋 — a rotating ocean planet and its moon"><br><a href="https://huangyukun26.github.io/"><img src="./assets/light-trail.png" width="100%" alt="Personal Website"></a>
 
 <details>
-<summary>:trophy: Github Stats</summary>
-<div align="center">
-  <table style="width:100%;">
-    <tr>
-      <td align="center">
-       <img src="https://github-readme-stats-git-masterrstaa-rickstaa.vercel.app/api?username=huangyukun26&show_icons=true&include_all_commits=true&&rank_icon=github" />
-      </td>
-      <td align="center">
-        <img height='200' src="https://github-readme-stats.vercel.app/api/top-langs/?username=huangyukun26&layout=compact" />
-      </td>
-    </tr>
-    <tr>
-      <td colspan="2" align="center">
-        <img height="220" src="https://github-readme-activity-graph.vercel.app/graph?username=huangyukun26&theme=github-compact&hide_border=true&area=true" />
-      </td>
-    </tr>
-  </table>
-</div>
+<summary>:trophy: GitHub Stats</summary>
+
+<img src="./assets/profile-stats.svg" width="100%" alt="GitHub activity over the past year, language usage in public repositories and contributions over the last 30 days">
+
 </details>
 
 <details>
