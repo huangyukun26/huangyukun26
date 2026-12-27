@@ -14,6 +14,10 @@ query {
       } }
     }
     contributionsCollection {
+      commitContributionsByRepository(maxRepositories:100) {
+        repository { isPrivate }
+        contributions(first:1) { totalCount }
+      }
       totalCommitContributions totalIssueContributions totalPullRequestContributions
       contributionCalendar { totalContributions weeks { contributionDays { date contributionCount } } }
     }
@@ -23,6 +27,16 @@ query {
 def render(user):
     repos = user["repositories"]["nodes"]
     stats = user["contributionsCollection"]
+    # Verify the two data sources independently, without logging repository names.
+    private = [r for r in repos if r["isPrivate"]]
+    language_sources = sum(bool(r["languages"]["edges"]) for r in private)
+    private_activity = any(
+        entry.get("repository") and entry["repository"]["isPrivate"]
+        and entry["contributions"]["totalCount"] > 0
+        for entry in stats["commitContributionsByRepository"]
+    )
+    print(f"Private non-forks: {len(private)}; with languages: {language_sources}; "
+          f"private commit activity detected: {private_activity}")
     calendar = stats["contributionCalendar"]
     days = [d for w in calendar["weeks"] for d in w["contributionDays"]][-30:]
     assert len(days) == 30
@@ -48,7 +62,7 @@ def render(user):
         label(x,y,f"{num:,}",31,"#8cd9ff",700)
         label(x,y+24,name)
     label(520,44,"Top Languages",23,"#e2f1ff",700)
-    label(925,44,"Public + private" if any(r["isPrivate"] for r in repos) else "Public only",15,anchor="end")
+    label(925,44,"Public + private" if language_sources else "Public only",15,anchor="end")
     rows = langs.most_common(5)
     total = sum(langs.values())
     if len(langs)>5:
